@@ -4,11 +4,11 @@
  const loopback=['127.0.0.1','localhost','[::1]'].includes(location.hostname);
  const status=document.createElement('section');status.className='feed-status stale';status.setAttribute('role','status');document.querySelector('.order-alerts').before(status);
  const setText=(id,text)=>{document.getElementById(id).textContent=text};
- document.querySelector('.notice').textContent='兆豐本機行情連動｜僅顯示此工具實際收到的資料。同月大小微台與月選；歷史涵蓋範圍請看週資料；手機請透過工具的 QR Code 配對。';
+ document.querySelector('.notice').textContent='富果本機行情連動｜僅顯示此工具實際收到的資料。同月大小微台與月選；歷史涵蓋範圍請看週資料；手機請透過工具的 QR Code 配對。';
  document.querySelector('.mock-pill').textContent='真實行情';
- document.querySelector('header small').textContent='兆豐本機行情 · 真實資料';
+ document.querySelector('header small').textContent='富果本機行情 · 真實資料';
  document.querySelector('.footer').textContent='此頁由本機工具提供。手機可透過工具的配對連結連入；GitHub Pages 仍為模擬行情。';
- if(window.remotePhoneMode){document.querySelector('.notice').textContent='兆豐手機真實行情｜電腦透過 HTTPS 通道同步；同月大小微台與月選；歷史涵蓋範圍請看週資料。';document.querySelector('.footer').textContent='手機行情由你的電腦提供，電腦與行情工具需持續開啟。配對最長 8 小時有效。';document.querySelector('header small').textContent='兆豐手機同步 · 真實資料';}
+ if(window.remotePhoneMode){document.querySelector('.notice').textContent='富果手機真實行情｜電腦透過 HTTPS 通道同步；同月大小微台與月選；歷史涵蓋範圍請看週資料。';document.querySelector('.footer').textContent='手機行情由你的電腦提供，電腦與行情工具需持續開啟。配對最長 8 小時有效。';document.querySelector('header small').textContent='富果手機同步 · 真實資料';}
  const oldSummary=document.querySelector('.order-alerts summary');oldSummary.firstChild.textContent='大口數成交通知 · 真實行情 ';
  document.querySelector('.order-alerts').setAttribute('aria-label','真實大口數成交通知');
  document.querySelector('.order-note').textContent='預設大小微台單筆 ≥300 口、選擇權 ≥50 口；選擇權權利金 >50 萬特別標註（成交價 × 合約乘數 × 口數）。可調整通知門檻；不代表單一委託或新倉進場。期貨與選擇權依有效近期買賣報價推估主動方，其餘方向未明。不提供鎖屏推播。';
@@ -43,7 +43,7 @@
   if(optionPairs.length&&!autoViewSet){autoViewSet=true;if(!userSelectedView)document.querySelector('[data-tab="chain"]').click();}
  }
  const chartCard=document.querySelector('.right [data-view="chart"]');chartCard.querySelector('h2').textContent='真實行情 K 線';chartCard.querySelector('.padded > small:last-child').textContent='依本機接收時間建立一分鐘 K 線，無成交分鐘不補線。MA144 需 144 根有成交 K 線；重啟載入已保存歷史，亦可匯入官方逐筆。';
- document.getElementById('candles').setAttribute('aria-label','兆豐真實成交 K 線與均線');
+ document.getElementById('candles').setAttribute('aria-label','富果真實成交 K 線與均線');
  const notes=document.querySelectorAll('.right [data-view="chart"] .padded > small');notes[notes.length-1].textContent='依日／夜盤震幅計算費波；逐筆轉折為波浪候選，無法確認完整艾略特波數。';
  // Show a useful chart first while option-chain data is unavailable.
  document.querySelector('[data-tab="chart"]').click();
@@ -62,7 +62,7 @@
   status.className='feed-status'+(!s.connected||stale?' stale':'');
   status.textContent=`${s.status||'等待行情'}｜商品 ${s.symbol||'—'}｜買價 ${s.quoteReceipt?s.bid:'—'}／賣價 ${s.quoteReceipt?s.ask:'—'}｜成交回呼 ${s.tradeCallbacks||0} 筆，報價回呼 ${s.bookCallbacks||0} 筆。${!s.connected?'已斷線。':stale?'目前沒有新資料；交易時段、訂閱與行情權限仍需確認。':''}`;
   const stamp=last?new Date(last).toLocaleTimeString('zh-TW',{hour12:false,timeZone:'Asia/Taipei'}):'尚無資料';
-  setText('status',!s.connected?'兆豐已斷線':stale?'等待行情／資料未更新':'兆豐行情接收中');setText('mobile-update',stamp+(!s.connected?' · 已斷線':stale?' · 等待更新':''));setText('updated','最後接收 '+stamp);
+  setText('status',!s.connected?'富果已斷線':stale?'等待行情／資料未更新':'富果行情接收中');setText('mobile-update',stamp+(!s.connected?' · 已斷線':stale?' · 等待更新':''));setText('updated','最後接收 '+stamp);
   const missing=[5,10,20,60,144].filter(n=>candles.length<n);if(missing.length)setText('ohlc',document.getElementById('ohlc').textContent+'｜資料不足：'+missing.map(n=>'MA'+n).join('、'));
   const alerts=[...new Map([...(s.trades||[]),...(s.alertTrades||[])].map(t=>[t.seq,t])).values()];
   if(Array.isArray(alerts)){

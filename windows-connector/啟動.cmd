@@ -1,6 +1,6 @@
 @echo off
 cd /d "%~dp0"
-echo Starting MEGA quote connector...
+echo Starting Fugle quote connector...
 echo.
 if not exist "%~dp0Start.ps1" (
   echo ERROR: Start.ps1 is missing. Extract the whole ZIP first.
